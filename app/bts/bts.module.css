@@ -1,0 +1,302 @@
+.main {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: #080808;
+  overflow: hidden;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.heroBg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+}
+
+.heroPlaceholder {
+  width: 100%;
+  height: 100%;
+  background: #0d0515;
+  /* 
+    Replace with your image - see comment in page.jsx
+  */
+}
+
+.heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.15) 0%,
+    rgba(0, 0, 0, 0.4) 40%,
+    rgba(0, 0, 0, 0.8) 100%
+  );
+}
+
+.nav {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 40px;
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: #fff;
+}
+
+.heroContent {
+  position: relative;
+  z-index: 10;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px 100px;
+}
+
+/* Hero text */
+.heroText {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.eyebrow {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.6);
+  text-transform: uppercase;
+  margin: 0;
+}
+
+.headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(52px, 10vw, 88px);
+  font-weight: 300;
+  line-height: 1.05;
+  color: #fff;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.ctaBtn {
+  background: #fff;
+  color: #080808;
+  border: none;
+  padding: 18px 40px;
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, transform 0.15s;
+  margin-top: 8px;
+}
+
+/* .ctaBtn:hover {
+  background: #7c3aed;
+  color: #fff;
+  transform: translateY(-2px);
+} */
+
+/* Form card */
+.formCard {
+  background: rgba(6, 4, 12, 0.9);
+  border: 0.5px solid rgba(255, 255, 255, 0.1);
+  padding: 44px 36px 48px;
+  width: 100%;
+  max-width: 440px;
+  animation: fadeUp 0.5s ease forwards;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.backBtn {
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.35);
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  cursor: pointer;
+  padding: 0;
+  margin-bottom: 28px;
+  display: block;
+  transition: color 0.2s;
+}
+
+.backBtn:hover { color: #fff; }
+
+.formEyebrow {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  /* color: #7c3aed; */
+  text-transform: uppercase;
+  margin: 0 0 10px;
+}
+
+.formHeadline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 28px;
+  font-weight: 300;
+  color: #fff;
+  line-height: 1.2;
+  margin: 0 0 14px;
+}
+
+.formSub {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  line-height: 1.7;
+  margin: 0 0 28px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.input {
+  background: rgba(255, 255, 255, 0.04);
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  color: #fff;
+  padding: 15px 16px;
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s;
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 0;
+}
+
+.input::placeholder { color: rgba(255, 255, 255, 0.28); }
+/* .input:focus { border-color: rgba(124, 58, 237, 0.7); } */
+
+.submitBtn {
+  background: #fff;
+  color: #080808;
+  border: none;
+  padding: 16px;
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #080808;
+  color: #fff;
+  transform: translateY(-1px);
+}
+
+.submitBtn:hover:not(:disabled) {
+  background: #6d28d9;
+  transform: translateY(-1px);
+}
+
+.submitBtn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.errorMsg {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 13px;
+  color: #f87171;
+  text-align: center;
+  margin: 0;
+}
+
+.disclaimer {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.2);
+  text-align: center;
+  margin: 4px 0 0;
+  letter-spacing: 0.04em;
+}
+
+/* Status cards */
+.statusCard {
+  text-align: center;
+  max-width: 380px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.spinner {
+  width: 32px;
+  height: 32px;
+  border: 1.5px solid rgba(255, 255, 255, 0.1);
+  border-top-color: #7c3aed;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.successIcon {
+  font-size: 36px;
+  color: #fff;
+}
+
+.successHeadline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 36px;
+  font-weight: 300;
+  color: #fff;
+  margin: 0;
+}
+
+.statusText {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.6);
+  line-height: 1.7;
+  margin: 0;
+  max-width: 320px;
+}
+
+.statusSub {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.28);
+  margin: 0;
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .nav { padding: 20px 20px; }
+  .heroContent { padding: 24px 16px 80px; }
+  .formCard { padding: 32px 20px 36px; }
+  .headline { font-size: 48px; }
+}

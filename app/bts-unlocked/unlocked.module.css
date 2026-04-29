@@ -1,0 +1,339 @@
+.main {
+  min-height: 100vh;
+  background: #080808;
+  color: #fff;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+/* Nav */
+.nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 28px 48px;
+  border-bottom: 0.5px solid rgba(255, 255, 255, 0.08);
+}
+
+.logo {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 18px;
+  font-weight: 300;
+  letter-spacing: 0.15em;
+  color: #fff;
+}
+
+.navTag {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.35);
+  border: 0.5px solid rgba(255, 255, 255, 0.15);
+  padding: 6px 14px;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  padding: 80px 24px 60px;
+  animation: fadeUp 0.9s ease forwards;
+}
+
+.eyebrow {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: rgba(255, 255, 255, 0.45);
+  text-transform: uppercase;
+  margin: 0 0 20px;
+}
+
+.headline {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(40px, 7vw, 72px);
+  font-weight: 300;
+  line-height: 1.1;
+  color: #fff;
+  margin: 0 0 20px;
+  letter-spacing: -0.01em;
+}
+
+.sub {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.4);
+  line-height: 1.8;
+  margin: 0;
+}
+
+/* Divider */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 48px;
+  margin: 20px 0 40px;
+}
+
+.divider::before,
+.divider::after {
+  content: '';
+  flex: 1;
+  height: 0.5px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.divider span {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  white-space: nowrap;
+}
+
+/* Photo Grid */
+.photoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 280px;
+  gap: 6px;
+  padding: 0 48px;
+  margin-bottom: 60px;
+}
+
+.photoCell {
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  background: #111;
+}
+
+.photoCell.tall {
+  grid-row: span 2;
+}
+
+.photoCell.wide {
+  grid-column: span 2;
+}
+
+.photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 0.6s ease;
+  display: block;
+}
+
+.photoCell:hover .photo {
+  transform: scale(1.04);
+}
+
+.photoOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 16px;
+  transition: background 0.3s ease;
+}
+
+.photoCell:hover .photoOverlay {
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.photoZoom {
+  font-size: 20px;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.photoCell:hover .photoZoom {
+  opacity: 1;
+}
+
+/* Add more hint */
+.addMoreHint {
+  display: none; /* hidden in production — only visible in dev */
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 12px;
+  color: rgba(255,255,255,0.2);
+  text-align: center;
+  margin: -40px 0 60px;
+}
+
+.addMoreHint code {
+  background: rgba(255,255,255,0.06);
+  padding: 2px 6px;
+  border-radius: 3px;
+}
+
+/* Video Grid */
+.videoGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  padding: 0 48px;
+  margin-bottom: 80px;
+}
+
+.videoCard {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+  background: #111;
+  display: block;
+}
+
+.videoLabel {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  margin: 0;
+  text-align: center;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.95);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px;
+  animation: fadeIn 0.2s ease;
+}
+
+.lightboxImg {
+  max-width: 100%;
+  max-height: 80vh;
+  object-fit: contain;
+  display: block;
+}
+
+.lightboxClose {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  background: none;
+  border: none;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 20px;
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.lightboxClose:hover { color: #fff; }
+
+.lightboxNav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.lightboxArrow {
+  background: none;
+  border: 0.5px solid rgba(255, 255, 255, 0.2);
+  color: #fff;
+  width: 44px;
+  height: 44px;
+  font-size: 18px;
+  cursor: pointer;
+  transition: border-color 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightboxArrow:hover { border-color: #fff; }
+
+.lightboxCount {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 12px;
+  letter-spacing: 0.15em;
+  color: rgba(255, 255, 255, 0.4);
+}
+
+/* Footer */
+.footer {
+  border-top: 0.5px solid rgba(255, 255, 255, 0.08);
+  padding: 40px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.footerSub {
+  font-family: 'Helvetica Neue', Helvetica, sans-serif;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.25);
+  margin: 0;
+  letter-spacing: 0.08em;
+}
+
+/* Animations */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+  .nav { padding: 20px 20px; }
+  .navTag { display: none; }
+  .header { padding: 60px 20px 40px; }
+  .divider { padding: 0 20px; }
+
+  .photoGrid {
+    grid-template-columns: repeat(2, 1fr);
+    grid-auto-rows: 200px;
+    padding: 0 12px;
+    gap: 4px;
+  }
+
+  .photoCell.wide { grid-column: span 1; }
+
+  .videoGrid {
+    grid-template-columns: 1fr;
+    padding: 0 20px;
+  }
+
+  .footer { padding: 32px 20px; }
+}
+/* Single video — centered */
+.videoGridSingle {
+  display: flex !important;
+  justify-content: center;
+  padding: 0 48px;
+}
+
+.videoGridSingle .videoCard {
+  max-width: 380px;
+  width: 100%;
+}
